@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduQuiz | Learn & Grow</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #080d20, #15143b, #101c36);
+    color: white;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+header {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0 40px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #a78bfa;
+}
+
+.logo span {
+    color: white;
+}
+
+.tag {
+    color: #a5b4fc;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 750px;
+    margin: 35px auto;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #aab3cc;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 22px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.primary {
+    background: linear-gradient(90deg, #7c3aed, #4f46e5);
+    color: white;
+    width: 100%;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.category {
+    background: #202448;
+    color: white;
+    border: 1px solid #343b68;
+}
+
+.category.active {
+    background: #6d45c5;
+    border-color: #a78bfa;
+}
+
+.progress {
+    height: 8px;
+    background: #303553;
+    border-radius: 20px;
+    margin: 15px 0 25px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: #a78bfa;
+    transition: 0.3s;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    color: #aab3cc;
+    font-size: 13px;
+}
+
+.question {
+    font-size: 23px;
+    line-height: 1.5;
+    margin: 25px 0;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer {
+    text-align: left;
+    background: #202746;
+    border: 1px solid #384166;
+    color: white;
+    width: 100%;
+}
+
+.answer.correct {
+    background: #145c43;
+    border-color: #22c55e;
+}
+
+.answer.wrong {
+    background: #71303d;
+    border-color: #ef4444;
+}
+
+.answer:disabled {
+    cursor: default;
+    transform: none;
+    opacity: 1;
+}
+
+.feedback {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    display: none;
+    line-height: 1.6;
+}
+
+.feedback.good {
+    display: block;
+    background: #145c43;
+}
+
+.feedback.bad {
+    display: block;
+    background: #71303d;
+}
+
+.next {
+    margin-top: 22px;
+    display: none;
+}
+
+.result {
+    text-align: center;
+}
+
+.score {
+    font-size: 55px;
+    color: #a78bfa;
+    margin: 25px;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: #8992b0;
+    margin: 45px auto 10px;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 22px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Edu<span>Quiz.</span></div>
+    <div class="tag">LEARN • PRACTICE • GROW</div>
+</header>
+
+<main class="container">
+
+    <section id="home">
+        <h1>Test Your Knowledge</h1>
+
+        <p class="description">
+            Welcome to EduQuiz! Choose a category and challenge
+            yourself with interactive educational questions.
+        </p>
+
+        <h3>Choose Your Category</h3>
+
+        <div class="categories">
+            <button class="category active" onclick="selectCategory('python',this)">Python</button>
+            <button class="category" onclick="selectCategory('computer',this)">Computer Science</button>
+            <button class="category" onclick="selectCategory('general',this)">General Knowledge</button>
+        </div>
+
+        <button class="primary" onclick="startQuiz()">
+            Start Quiz →
+        </button>
+    </section>
+
+    <section id="quiz" class="hidden">
+
+        <div class="info">
+            <span id="questionNumber">Question 1</span>
+            <span id="scoreLabel">Score: 0</span>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <h2 class="question" id="questionText"></h2>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <button class="primary next" id="nextButton" onclick="nextQuestion()">
+            Next Question →
+        </button>
+
+    </section>
+
+    <section id="result" class="hidden result">
+        <h1>Quiz Completed!</h1>
+        <p class="description">Here is your final result.</p>
+
+        <div class="score" id="finalScore">0/5</div>
+
+        <h2 id="resultMessage"></h2>
+
+        <p class="description" id="percentage"></p>
+
+        <button class="primary" onclick="restartQuiz()">
+            Try Again
+        </button>
+    </section>
+
+</main>
+
+<footer>
+    EduQuiz © 2026 | Created by Yasser Mohamed Ahmed Wafa Soliman
+</footer>
+
+<script>
+const database = {
+    python: [
+        {
+            q: "Which keyword is used to define a function in Python?",
+            a: ["function", "def", "fun", "define"],
+            correct: 1,
+            explanation: "The def keyword is used to define a function in Python."
+        },
+        {
+            q: "Which data type stores True or False?",
+            a: ["String", "Integer", "Boolean", "Float"],
+            correct: 2,
+            explanation: "Boolean stores True or False values."
+        },
+        {
+            q: "What is the output of print(2 + 3)?",
+            a: ["23", "5", "6", "Error"],
+            correct: 1,
+            explanation: "Python adds the two numbers and returns 5."
+        },
+        {
+            q: "Which symbol is used for comments in Python?",
+            a: ["//", "#", "/*", "--"],
+            correct: 1,
+            explanation: "The # symbol starts a single-line comment."
+        },
+        {
+            q: "Which function displays text in Python?",
+            a: ["show()", "display()", "print()", "write()"],
+            correct: 2,
+            explanation: "The print() function displays output."
+        }
+    ],
+
+    computer: [
+        {
+            q: "What does CPU stand for?",
+            a: ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Control Power Unit"],
+            correct: 0,
+            explanation: "CPU stands for Central Processing Unit."
+        },
+        {
+            q: "Which component is known as the brain of a computer?",
+            a: ["RAM", "CPU", "Hard Drive", "Monitor"],
+            correct: 1,
+            explanation: "The CPU executes instructions and processes data."
+        },
+        {
+            q: "What does RAM stand for?",
+            a: ["Read Access Memory", "Random Access Memory", "Run Active Memory", "Rapid Action Module"],
+            correct: 1,
+            explanation: "RAM stands for Random Access Memory."
+        },
+        {
+            q: "Which one is an operating system?",
+            a: ["Python", "HTML", "Linux", "CSS"],
+            correct: 2,
+            explanation: "Linux is an operating system."
+        },
+        {
+            q: "What does URL stand for?",
+            a: ["Uniform Resource Locator", "Universal Reading Link", "User Resource Location", "Unified Reference Language"],
+            correct: 0,
+            explanation: "URL stands for Uniform Resource Locator."
+        }
+    ],
+
+    general: [
+        {
+            q: "What is the capital of Egypt?",
+            a: ["Alexandria", "Cairo", "Luxor", "Aswan"],
+            correct: 1,
+            explanation: "Cairo is the capital of Egypt."
+        },
+        {
+            q: "Which planet is known as the Red Planet?",
+            a: ["Venus", "Jupiter", "Mars", "Mercury"],
+            correct: 2,
+            explanation: "Mars is known as the Red Planet."
+        },
+        {
+            q: "How many continents are there?",
+            a: ["Five", "Six", "Seven", "Eight"],
+            correct: 2,
+            explanation: "There are seven continents."
+        },
+        {
+            q: "Which language is spoken in Brazil?",
+            a: ["Spanish", "Portuguese", "French", "English"],
+            correct: 1,
+            explanation: "Portuguese is the official language of Brazil."
+        },
+        {
+            q: "What is the largest ocean?",
+            a: ["Atlantic", "Indian", "Arctic", "Pacific"],
+            correct: 3,
+            explanation: "The Pacific Ocean is the largest ocean."
+        }
+    ]
+};
+
+let category = "python";
+let questions = [];
+let current = 0;
+let score = 0;
+let answered = false;
+
+function selectCategory(value, button) {
+    category = value;
+
+    document.querySelectorAll(".category").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
+
+function startQuiz() {
+    questions = database[category];
+    current = 0;
+    score = 0;
+
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+
+    showQuestion();
+}
+
+function showQuestion() {
+    answered = false;
+
+    const q = questions[current];
+
+    document.getElementById("questionNumber").textContent =
+        `Question ${current + 1} of ${questions.length}`;
+
+    document.getElementById("scoreLabel").textContent =
+        `Score: ${score}`;
+
+    document.getElementById("questionText").textContent = q.q;
+
+    document.getElementById("progressBar").style.width =
+        `${(current / questions.length) * 100}%`;
+
+    const answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    q.a.forEach((option, index) => {
+        const button = document.createElement("button");
+
+        button.className = "answer";
+        button.textContent =
+            `${String.fromCharCode(65 + index)}. ${option}`;
+
+        button.onclick = () => checkAnswer(index, button);
+
+        answers.appendChild(button);
+    });
+
+    const feedback = document.getElementById("feedback");
+    feedback.className = "feedback";
+    feedback.textContent = "";
+
+    document.getElementById("nextButton").style.display = "none";
+}
+
+function checkAnswer(selected, button) {
+    if (answered) return;
+
+    answered = true;
+
+    const q = questions[current];
+    const buttons = document.querySelectorAll(".answer");
+
+    buttons.forEach(btn => btn.disabled = true);
+
+    if (selected === q.correct) {
+        score++;
+        button.classList.add("correct");
+    } else {
+        button.classList.add("wrong");
+        buttons[q.correct].classList.add("correct");
+    }
+
+    document.getElementById("scoreLabel").textContent =
+        `Score: ${score}`;
+
+    const feedback = document.getElementById("feedback");
+
+    feedback.textContent =
+        (selected === q.correct ? "Correct! " : "Not quite. ") +
+        q.explanation;
+
+    feedback.className =
+        "feedback " + (selected === q.correct ? "good" : "bad");
+
+    document.getElementById("nextButton").style.display = "block";
+
+    document.getElementById("nextButton").textContent =
+        current === questions.length - 1 ? "See Results →" : "Next Question →";
+}
+
+function nextQuestion() {
+    current++;
+
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        showResults();
+    }
+}
+
+function showResults() {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+
+    const percentage = Math.round((score / questions.length) * 100);
+
+    document.getElementById("finalScore").textContent =
+        `${score}/${questions.length}`;
+
+    document.getElementById("percentage").textContent =
+        `Your score: ${percentage}%`;
+
+    document.getElementById("resultMessage").textContent =
+        percentage >= 80 ? "Excellent Work!" :
+        percentage >= 50 ? "Good Job! Keep Learning!" :
+        "Keep Practicing!";
+}
+
+function restartQuiz() {
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("home").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
