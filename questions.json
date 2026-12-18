@@ -1,0 +1,53 @@
+
+[
+    {
+        "question": "What is the capital of Egypt?",
+        "options": [
+            "Alexandria",
+            "Cairo",
+            "Giza",
+            "Luxor"
+        ],
+        "answer": 1
+    },
+    {
+        "question": "Which language is used in this project?",
+        "options": [
+            "Java",
+            "C++",
+            "Python",
+            "PHP"
+        ],
+        "answer": 2
+    },
+    {
+        "question": "What does CPU stand for?",
+        "options": [
+            "Central Processing Unit",
+            "Computer Personal Unit",
+            "Central Program Utility",
+            "Control Processing User"
+        ],
+        "answer": 0
+    },
+    {
+        "question": "Which data format is used to store questions?",
+        "options": [
+            "HTML",
+            "CSS",
+            "JSON",
+            "PNG"
+        ],
+        "answer": 2
+    },
+    {
+        "question": "Which of these is a Python data type?",
+        "options": [
+            "Integer",
+            "Website",
+            "Browser",
+            "Monitor"
+        ],
+        "answer": 0
+    }
+]
